@@ -4,11 +4,11 @@
 
 ## Что внутри
 
-- **UIKit**, экраны на `UITableViewController`, вёрстка кодом и storyboard.
+- **UIKit**, экраны на `UITableViewController`, вёрстка в storyboard.
 - **MVVM + Coordinator:** модули «Фильмы» и «Подробности», навигацию ведут координаторы, зависимости собирает `Assembly`.
-- **Сеть:** `URLSession` + `Codable` (`MovieAPIService`), загрузка постеров с кэшем в памяти и на диске (`ImageService`, `Proxy`).
+- **Сеть:** `URLSession` + `Codable` (`MovieAPIService`), загрузка постеров с кэшем на диске (`ImageService`, `Proxy`).
 - **Хранилище:** Realm через репозиторий (`RealmRepository`) — список и подробности работают без сети после первой загрузки.
-- **Тесты:** юнит-тесты ViewModel и репозитория, UI-тест; SwiftLint и SwiftFormat.
+- **Тесты:** юнит-тесты навигации координатора и репозитория Realm, UI-тест; SwiftLint и SwiftFormat.
 
 ## Запуск
 
