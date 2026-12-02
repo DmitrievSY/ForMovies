@@ -16,10 +16,14 @@ final class MovieAPIService: MovieAPIServiceProtocol {
         case host = "api.themoviedb.org"
         case path = "/3/movie/popular"
         case apiKey = "api_key"
-        case apiKeyValue = "e318d66f1eef01b2c45127e1e13922a7"
         case language
         case languageValue = "ru-RU"
         case detailMoviePath = "/3/movie/"
+    }
+
+    /// Ключ TMDB не хранится в репозитории: задаётся переменной окружения `TMDB_API_KEY` в схеме Xcode.
+    private var apiKey: String {
+        ProcessInfo.processInfo.environment["TMDB_API_KEY"] ?? ""
     }
 
     // MARK: - Internal methods
@@ -30,7 +34,7 @@ final class MovieAPIService: MovieAPIServiceProtocol {
         components.host = RequestPart.host.rawValue
         components.path = RequestPart.path.rawValue
         components.queryItems = [
-            URLQueryItem(name: RequestPart.apiKey.rawValue, value: RequestPart.apiKeyValue.rawValue),
+            URLQueryItem(name: RequestPart.apiKey.rawValue, value: apiKey),
             URLQueryItem(name: RequestPart.language.rawValue, value: RequestPart.languageValue.rawValue)
         ]
 
@@ -58,7 +62,7 @@ final class MovieAPIService: MovieAPIServiceProtocol {
         components.host = RequestPart.host.rawValue
         components.path = String(RequestPart.detailMoviePath.rawValue + String(filmNumber))
         components.queryItems = [
-            URLQueryItem(name: RequestPart.apiKey.rawValue, value: RequestPart.apiKeyValue.rawValue),
+            URLQueryItem(name: RequestPart.apiKey.rawValue, value: apiKey),
             URLQueryItem(name: RequestPart.language.rawValue, value: RequestPart.languageValue.rawValue)
         ]
 
